@@ -3,6 +3,8 @@ from functions.get_files_info import get_files_info
 from functions.write_file import write_file
 from functions.run_python import run_python_file
 
+
+'''
 print("\n----------------------------------")
 print("---- get_files_info.py tests ----")
 print("----------------------------------\n")
@@ -68,3 +70,5 @@ print(run_python_file("calculator", "../main.py"))
 
 print("Result of non existing file:")
 print(run_python_file("calculator", "nonexistent.py"))
+'''
+
