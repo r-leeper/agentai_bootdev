@@ -1,5 +1,6 @@
-from functions.get_files_info import get_files_info
 from functions.get_file_content import get_file_content
+from functions.get_files_info import get_files_info
+from functions.write_file import write_file
 
 '''
 
@@ -17,8 +18,6 @@ print(get_files_info("calculator", "../"))
 
 print(get_file_content("calculator", "lorem.txt"))
 
-'''
-
 print('Result for "main.py":')
 print(get_file_content("calculator", "main.py"))
 
@@ -30,3 +29,14 @@ print(get_file_content("calculator", "/bin/cat"))
 
 print('Result for "does_not_exist.py":')
 print(get_file_content("calculator", "pkg/does_not_exist.py"))
+
+'''
+
+print("Result for overwriting lorem.txt file")
+print(write_file("calculator", "lorem.txt", "wait, this isn't lorem ipsum"))
+
+print("Result for writing new file")
+print(write_file("calculator", "pkg/morelorem.txt", "lorem ipsum dolor sit amet"))
+
+print("Result for writing to restricted directory")
+print(write_file("calculator", "/tmp/temp.txt", "this should not be allowed"))
