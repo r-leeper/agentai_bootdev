@@ -3,7 +3,9 @@ from functions.get_files_info import get_files_info
 from functions.write_file import write_file
 from functions.run_python import run_python_file
 
-'''
+print("\n----------------------------------")
+print("---- get_files_info.py tests ----")
+print("----------------------------------\n")
 
 print("Result for current directory:")
 print(get_files_info("calculator", "."))
@@ -16,6 +18,10 @@ print(get_files_info("calculator", "/bin"))
 
 print("Result for '../' directory:")
 print(get_files_info("calculator", "../"))
+
+print("\n----------------------------------")
+print("---- get_file_content.py tests ----")
+print("----------------------------------\n")
 
 print(get_file_content("calculator", "lorem.txt"))
 
@@ -31,6 +37,10 @@ print(get_file_content("calculator", "/bin/cat"))
 print('Result for "does_not_exist.py":')
 print(get_file_content("calculator", "pkg/does_not_exist.py"))
 
+print("\n----------------------------------")
+print("---- write_file.py tests ----")
+print("----------------------------------\n")
+
 print("Result for overwriting lorem.txt file")
 print(write_file("calculator", "lorem.txt", "wait, this isn't lorem ipsum"))
 
@@ -40,7 +50,9 @@ print(write_file("calculator", "pkg/morelorem.txt", "lorem ipsum dolor sit amet"
 print("Result for writing to restricted directory")
 print(write_file("calculator", "/tmp/temp.txt", "this should not be allowed"))
 
-'''
+print("\n----------------------------------")
+print("---- run_python_file.py tests ----")
+print("----------------------------------\n")
 
 print("Result of main.py with no arguments:")
 print(run_python_file("calculator", "main.py"))

@@ -3,7 +3,8 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 import sys
-
+import config
+from config import system_prompt
 
 
 def main():
@@ -38,6 +39,7 @@ def generate_content(client, messages, verbose):
     response = client.models.generate_content(
         model="gemini-2.0-flash-001",
         contents=messages,
+        config=types.GenerateContentConfig(system_instruction=system_prompt),
     )
 
     if verbose:
