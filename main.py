@@ -8,9 +8,10 @@ from functions.get_file_content import schema_get_file_content
 from functions.write_file import schema_write_file
 from functions.get_files_info import schema_get_files_info
 from functions.run_python import schema_run_python_file
+from functions.call_function import call_function
 
 
-available_functions = types.Tool(
+available_functions_schemas = types.Tool(
     function_declarations=[
         schema_get_files_info,
         schema_get_file_content,
@@ -52,7 +53,7 @@ def generate_content(client, messages, verbose):
         model="gemini-2.0-flash-001",
         contents=messages,
         config=types.GenerateContentConfig(system_instruction=system_prompt,
-                                           tools=[available_functions]),
+                                           tools=[available_functions_schemas]),
     )
 
     if verbose:
@@ -61,8 +62,10 @@ def generate_content(client, messages, verbose):
         print(f"Response tokens: {response.usage_metadata.candidates_token_count}\n")
         if response.function_calls:
             for f_call in response.function_calls:
-                print(f"Calling function: {f_call.name}({f_call.args})")
-                print(response.text)
+                f_call_result = call_function(f_call, verbose)
+                if not f_call_result.parts[0]:
+                    raise Exception("Error: Error in function call")
+                print(f"-> {f_call_result.parts[0].function_response.response}")
         else:
             print(response.text)
 
